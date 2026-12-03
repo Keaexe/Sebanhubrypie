@@ -1,3 +1,4 @@
+/*the logic inspired by AI, code written by myself and corrected by AI*/
 import './CheckersResults.css'
 import { Trophy } from 'lucide-react'
 import { getPlayerWins } from './checkersStorage'

@@ -1,3 +1,4 @@
+/*the logic inspired by AI, code is written with the help of AI*/
 export function createBoard() {
   const board = []
 

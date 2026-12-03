@@ -1,3 +1,4 @@
+/*code written by myself and corrected by AI*/
 import './CheckersTimer.css'
 
 function CheckersTimer({

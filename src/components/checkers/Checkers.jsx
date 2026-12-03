@@ -1,3 +1,4 @@
+/*the logic inspired by AI, code is written by myself and with AI*/
 import { useState, useEffect } from 'react'
 import './Checkers.css'
 import CheckersCaptured from './CheckersCaptured'
