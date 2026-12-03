@@ -8,6 +8,8 @@ import CheckersResults from './CheckersResults'
 import catKingBlack from '../../assets/cat-king-black.png'
 import catKingWhite from '../../assets/cat-king-white.png'
 
+import {GAMES} from '../../constants.js'
+
 import {
   createBoard,
   isValidMove,
@@ -48,6 +50,10 @@ function Checkers() {
   const [capturedPrune, setCapturedPrune] = useState([])
 
   useEffect(() => {
+    incrementPartyCounter(); 
+  }, [])
+
+  useEffect(() => {
     savePlayerNames(pinkName, pruneName)
   }, [pinkName, pruneName])
 
@@ -66,6 +72,22 @@ function Checkers() {
 
     return () => clearInterval(timer)
   }, [currentPlayer, winner])
+
+  const incrementPartyCounter = () => {
+    try{
+        const gameStats = JSON.parse(localStorage.getItem("gameStats")) ?? {};
+        const checkersKey = GAMES[2].nom;
+
+        gameStats[checkersKey] = (gameStats[checkersKey] ?? 0) + 1;
+
+        localStorage.setItem("gameStats", JSON.stringify(gameStats));
+        console.log(gameStats);
+        
+    }catch(e){
+        console.log(e)
+    }
+    
+  }
 
   function getPlayerName(player) {
     return player === 'pink'
@@ -196,6 +218,7 @@ function Checkers() {
     setPruneTime(0)
     setCapturedPink([])
     setCapturedPrune([])
+    incrementPartyCounter()
   }
 
   return (
